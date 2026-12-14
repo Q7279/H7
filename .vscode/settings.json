@@ -1,0 +1,38 @@
+{
+    "CustomCfg.openocd.interface": "cmsis-dap",
+    "CustomCfg.openocd.target": "stm32h7x.cfg",
+    "CustomCfg.projectName": "STM32H723-550MHZ-run",
+    "CustomCfg.toolchainLocation": "project",
+    "CustomCfg.cmakePath": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/CMake/bin/cmake.exe",
+    "CustomCfg.ninjaPath": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/Ninja/bin/ninja.exe",
+    "CustomCfg.starmClangPath": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang/bin/starm-clang.exe",
+    "CustomCfg.gdbPath": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+    "CustomCfg.openocdPath": "F:/H723_Portable_20261123/toolchain/xpack-openocd/xpack-openocd-0.12.0-7/bin/openocd.exe",
+    "CustomCfg.device": "STM32H723ZGT6",
+    "CustomCfg.chipType": "STM32H723ZGT6",
+    "CustomCfg.svdFile": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/STMicroelectronics_CMSIS_SVD/STM32H723.svd",
+
+    "cmake.cmakePath": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/CMake/bin/cmake.exe",
+    "cmake.useCMakePresets": "auto",
+    "cmake.generator": "Ninja",
+    "cmake.sourceDirectory": "${workspaceFolder}/project",
+    "cmake.buildDirectory": "${workspaceFolder}/project/build/${buildType}",
+    "cmake.configureOnOpen": false,
+    "cmake.configureSettings": {
+        "CMAKE_MAKE_PROGRAM": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/Ninja/bin/ninja.exe",
+        "CMAKE_TOOLCHAIN_FILE": "${workspaceFolder}/project/cmake/starm-clang.cmake"
+    },
+    "cmake.environment": {
+        "PATH": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/Ninja/bin;F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang/bin;F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin;${env:PATH}",
+        "CLANG_GCC_CMSIS_COMPILER": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang",
+        "GCC_TOOLCHAIN_ROOT": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin"
+    },
+    "cmake.preferredGenerators": [
+        "Ninja"
+    ],
+
+    "stm32cube-ide-build-cmake.ignoreCubeProjectDiscovery": true,
+    "stm32cube-ide-clangd.enable": false,
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/project/build/Debug/compile_commands.json"
+}

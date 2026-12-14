@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "Debug-Local",
+      "inherits": "Debug",
+      "binaryDir": "${sourceDir}/build/Debug",
+      "cacheVariables": { "CMAKE_MAKE_PROGRAM": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/Ninja/bin/ninja.exe" },
+      "environment": {
+        "PATH": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/Ninja/bin;F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang/bin;F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin;$penv{PATH}",
+        "CLANG_GCC_CMSIS_COMPILER": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang",
+        "GCC_TOOLCHAIN_ROOT": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin"
+      }
+    },
+    {
+      "name": "Release-Local",
+      "inherits": "Release",
+      "binaryDir": "${sourceDir}/build/Release",
+      "cacheVariables": { "CMAKE_MAKE_PROGRAM": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/Ninja/bin/ninja.exe" },
+      "environment": {
+        "PATH": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/Ninja/bin;F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang/bin;F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin;$penv{PATH}",
+        "CLANG_GCC_CMSIS_COMPILER": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang",
+        "GCC_TOOLCHAIN_ROOT": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin"
+      }
+    }
+  ],
+  "buildPresets": [
+    {"name": "Debug-Local", "configurePreset": "Debug-Local"},
+    {"name": "Release-Local", "configurePreset": "Release-Local"}
+  ]
+}

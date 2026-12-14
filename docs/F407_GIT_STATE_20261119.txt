@@ -1,0 +1,50 @@
+﻿captured: 2026-11-19 15:10:31
+HEAD: 0efc4ef5c044f55d9d4763f75605274e5e31e788
+git status --short:
+ M .vscode/c_cpp_properties.json
+ M .vscode/settings.json
+ M .vscode/settings.json.bak
+ M .vscode/tasks.json
+ M App/ZDT/zdt_bus_test.h
+ M App/ZDT/zdt_cmd.c
+ M App/ZDT/zdt_cmd.h
+ M App/ZDT/zdt_protocol.c
+ M App/ZDT/zdt_protocol.h
+ M BSP/Board/board_pins.h
+ M BSP/Gyro/GyroUART.c
+ M BSP/Gyro/GyroUART.h
+ M Core/Inc/stm32f4xx_it.h
+ M Core/Inc/usart.h
+ M Core/Src/dma.c
+ M Core/Src/main.c
+ M Core/Src/stm32f4xx_it.c
+ M Core/Src/usart.c
+ M ToolChain/CMakeLists.txt
+ M ToolChain/build/Debug/.ninja_deps
+ M ToolChain/build/Debug/.ninja_log
+ M ToolChain/build/Debug/CMakeFiles/CMakeConfigureLog.yaml
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/App/Actuator/actuator.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/App/Mission/mission.c.obj
+ D ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/App/Nav/nav_map.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/App/ZDT/zdt_angle_poll.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/App/ZDT/zdt_bus_test.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/App/ZDT/zdt_cmd.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/App/ZDT/zdt_protocol.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/BSP/Gyro/GyroUART.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/Core/Src/dma.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/Core/Src/main.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/Core/Src/stm32f4xx_it.c.obj
+ M ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/Core/Src/usart.c.obj
+ M ToolChain/build/Debug/STM32-VScode-cortex.elf
+ M ToolChain/build/Debug/STM32-VScode-cortex.map
+ M ToolChain/build/Debug/build.ninja
+ M ToolChain/build/Debug/compile_commands.json
+ M ToolChain/mission_path_vs_rule.png
+ M docs/MISSION_OPEN_ISSUES.md
+ M docs/PERIPHERALS.md
+?? .vscode/settings.json.before-clangd-fix
+?? BSP/Servo/
+?? ToolChain/build/Debug/.cache/
+?? ToolChain/build/Debug/CMakeFiles/STM32-VScode-cortex.dir/D_/STM32CubeIDE/STM32-VScode-chassis_run/BSP/Servo/
+?? ToolChain/mission_path_no_temp.png
+

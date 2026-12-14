@@ -1,0 +1,154 @@
+{
+	// 工具路径统一放在 .vscode/settings.json 的 CustomCfg.* 中。
+	// 任务通过 ${config:CustomCfg.*} 读取，和 chassis_run 工程保持同一套结构。
+	"version": "2.0.0",
+	"tasks": [
+		// 启动图形化配置器，把工具路径写入 .vscode/settings.json 的 CustomCfg.*。
+		{
+			"label": "Configure Local Toolchain (GUI)",
+			"type": "process",
+			"command": "${workspaceFolder}/.vscode/PathConfigurator.exe",
+			"args": [
+				"/workspace",
+				"${workspaceFolder}"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}",
+				"statusbar": {
+					"label": "$(gear)配置"
+				}
+			},
+			"isBackground": false,
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "never",
+				"focus": false,
+				"panel": "shared",
+				"close": true
+			}
+		},
+		// 配置 Debug CMake 预设并生成 build.ninja。
+		{
+			"label": "CMake: Configure Debug",
+			"type": "process",
+			"command": "${config:CustomCfg.cmakePath}",
+			"args": [
+				"--preset",
+				"Debug-Local"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/${config:CustomCfg.toolchainLocation}",
+				"statusbar": {
+					"hide": true
+				}
+			},
+			"problemMatcher": []
+		},
+		// 在 Build Release 前配置 Release CMake 预设。
+		{
+			"label": "CMake: Configure Release",
+			"type": "process",
+			"command": "${config:CustomCfg.cmakePath}",
+			"args": [
+				"--preset",
+				"Release-Local"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/${config:CustomCfg.toolchainLocation}",
+				"statusbar": {
+					"hide": true
+				}
+			},
+			"problemMatcher": []
+		},
+		// 编译并链接 Debug ELF。
+		{
+			"label": "Build Debug",
+			"type": "process",
+			"command": "${config:CustomCfg.cmakePath}",
+			"args": [
+				"--build",
+				"--preset",
+				"Debug-Local"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/${config:CustomCfg.toolchainLocation}",
+				"statusbar": {
+					"label": "$(beaker)编译",
+					"detail": "通过 CMake 生成 Debug 构建"
+				}
+			},
+			"dependsOn": "CMake: Configure Debug",
+			"problemMatcher": [],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		},
+		// 编译并链接 Release ELF。
+		{
+			"label": "Build Release",
+			"type": "process",
+			"command": "${config:CustomCfg.cmakePath}",
+			"args": [
+				"--build",
+				"--preset",
+				"Release-Local"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/${config:CustomCfg.toolchainLocation}",
+				"statusbar": {
+					"hide": true
+				}
+			},
+			"dependsOn": "CMake: Configure Release",
+			"problemMatcher": []
+		},
+		// 通过 OpenOCD + ST-LINK 烧录 Debug ELF，并执行校验、复位。
+		{
+			"label": "⚡️Flash Debug (OpenOCD/ST-LINK)",
+			"type": "process",
+			"command": "${config:CustomCfg.openocdPath}",
+			"args": [
+				"-f",
+				"interface/${config:CustomCfg.openocd.interface}.cfg",
+				"-c",
+				"transport select swd",
+				"-c",
+				"adapter speed 500",
+				"-f",
+				"target/${config:CustomCfg.openocd.target}",
+				"-c",
+				"program build/Debug/${config:CustomCfg.projectName}.elf verify reset exit"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/${config:CustomCfg.toolchainLocation}",
+				"statusbar": {
+					"label": "$(zap)烧录",
+					"detail": "通过 OpenOCD 烧录 Debug ELF"
+				}
+			},
+			"dependsOn": "Build Debug",
+			"problemMatcher": []
+		},
+		// 删除 Debug 构建目录及 CMake 缓存，不修改 CubeMX 源文件。
+		{
+			"label": "CMake: Clean Debug",
+			"type": "process",
+			"command": "${config:CustomCfg.cmakePath}",
+			"args": [
+				"-E",
+				"remove_directory",
+				"build/Debug"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/${config:CustomCfg.toolchainLocation}",
+				"statusbar": {
+					"label": "$(trashcan)清理",
+					"detail": "删除 Debug 构建目录及 CMake 缓存"
+				}
+			},
+			"problemMatcher": []
+		}
+	]
+}

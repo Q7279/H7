@@ -1,0 +1,29 @@
+# ===== 构建产物 =====
+build/
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.lst
+
+# ===== CMake 生成 =====
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+
+# ===== 备份/临时/系统 =====
+*.bak
+*.bak_*
+*.bak[0-9]*
+Thumbs.db
+desktop.ini
+.vscode/ipch/
+# ===== 主机仿真运行产物 =====
+tests/sim/*.exe
+tests/sim/*.txt

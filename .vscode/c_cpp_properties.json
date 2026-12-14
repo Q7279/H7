@@ -1,0 +1,51 @@
+{
+    "configurations": [
+        {
+            "name": "STM32H723 550MHz Debug",
+            "compileCommands": "${workspaceFolder}/project/build/Debug/compile_commands.json",
+            "includePath": [
+                "${workspaceFolder}/Core/Inc",
+                "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc",
+                "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+                "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32H7xx/Include",
+                "${workspaceFolder}/Drivers/CMSIS/Include",
+                "${workspaceFolder}/BSP/Board",
+                "${workspaceFolder}/BSP/Selftest",
+                "${workspaceFolder}/BSP/Debug",
+                "${workspaceFolder}/BSP/Servo",
+                "${workspaceFolder}/BSP/Pose",
+                "${workspaceFolder}/BSP/Vision",
+                "${workspaceFolder}/App",
+                "${workspaceFolder}/App/Debug",
+                "${workspaceFolder}/App/ZDT",
+                "${workspaceFolder}/App/CtrlTick",
+                "${workspaceFolder}/App/Mecanum",
+                "${workspaceFolder}/App/Nav",
+                "${workspaceFolder}/App/Mission",
+                "${workspaceFolder}/App/Actuator",
+                "${workspaceFolder}/App/Arm",
+                "${workspaceFolder}/App/Jixiebi",
+                "${workspaceFolder}/App/Zhuangpan",
+                "${workspaceFolder}/App/Shijue"
+            ],
+            "defines": [
+                "USE_HAL_DRIVER",
+                "STM32H723xx",
+                "DEBUG"
+            ],
+            "cStandard": "gnu11",
+            "compilerPath": "F:/H723_Portable_20261123/toolchain/STM32CubeCLT_1.22.0/st-arm-clang/bin/starm-clang.exe",
+            "intelliSenseMode": "windows-clang-arm",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/Core",
+                    "${workspaceFolder}/Drivers",
+                    "${workspaceFolder}/BSP",
+                    "${workspaceFolder}/App"
+                ],
+                "limitSymbolsToIncludedHeaders": false
+            }
+        }
+    ],
+    "version": 4
+}
